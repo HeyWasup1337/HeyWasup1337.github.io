@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Портфолио Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of a full-stack developer. Shows case studies of a video-lesson platform, a real-time messenger and an accessibility map with screenshots, plus a tech stack and contact section. Ice-blue and deep ink design with a pink accent, switchable between Russian and English. Similar to a developer CV or resume site.">
+<meta name="description" content="Full-stack разработчик: Python, Django, Node.js, WebSocket и WebRTC. Платформа онлайн-уроков, мессенджер, карта доступности.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#3d5965,#9cbac6);--card:light-dark(#ffffff,#0b2e3c);--line:light-dark(#b9dbe7,#174556);--pink:#ff2e7e;--deep:#06222e;--ice:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.015em}
+h3{font-size:clamp(24px,2.6vw,32px)}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--pink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--soft);min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:34em;margin-top:22px}
+.where{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--soft);margin-bottom:22px}
+.where b{width:9px;height:9px;border-radius:50%;background:#2fd17a;box-shadow:0 0 0 4px color-mix(in srgb,#2fd17a 25%,transparent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn svg{width:18px;height:18px}
+.stage{position:relative;aspect-ratio:1.18;margin-inline:auto;width:100%;max-width:640px}
+.lap{position:absolute;left:0;right:8%;top:6%}
+.lap .scr{background:#0a1418;border-radius:14px 14px 0 0;padding:2.2%;box-shadow:0 30px 60px -25px rgba(6,34,46,.55)}
+.lap .scr img{border-radius:6px}
+.lap .base{height:clamp(10px,1.6vw,16px);margin-inline:-5%;background:linear-gradient(#cfdde3,#8fa6b0);border-radius:0 0 14px 14px;position:relative}
+.lap .base:after{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;background:#7e959f;border-radius:0 0 8px 8px}
+.ph{position:absolute;width:27%;border:clamp(5px,.8vw,8px) solid #0a1418;border-radius:clamp(18px,2.6vw,28px);overflow:hidden;background:#0a1418;box-shadow:0 24px 40px -18px rgba(6,34,46,.6)}
+.ph.a{right:0;bottom:0}
+.ph.b{left:6%;bottom:2%;width:22%;transform:rotate(-5deg)}
+.tag{position:absolute;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(6,34,46,.45);white-space:nowrap}
+.tag em{font-style:normal;color:var(--pink)}
+.t1{top:0;right:2%}.t2{left:30%;bottom:6%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* numbers */
+.nums{background:var(--deep);color:var(--ice)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums div b{display:block;font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;color:#fff}
+.nums div b span{color:var(--pink)}
+.nums div p{color:#9cbac6;margin-top:8px;font-size:15px}
+@media(max-width:700px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cases */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--soft);max-width:30em}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.case.flip .txt{order:2}
+.case .kind{font-weight:600;color:var(--pink);margin-bottom:12px}
+.case .txt>p{color:var(--soft);margin-top:16px}
+.case ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.case li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.case li:before{content:"";width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.more{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px}
+.more a{font-weight:600;text-decoration-color:var(--pink);text-underline-offset:4px;text-decoration-thickness:2px}
+.shots{position:relative}
+.shots .big{border-radius:14px;border:1px solid var(--line);box-shadow:0 28px 50px -30px rgba(6,34,46,.55);background:var(--card)}
+.shots .small{position:absolute;width:44%;right:-2%;bottom:-8%;border-radius:12px;border:4px solid var(--card);box-shadow:0 20px 40px -20px rgba(6,34,46,.6)}
+.shots .tall{position:absolute;width:24%;right:-2%;bottom:-10%;border-radius:18px;border:5px solid #0a1418;box-shadow:0 20px 40px -20px rgba(6,34,46,.6)}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case.flip .txt{order:0}.shots{margin-bottom:24px}}
+/* other projects */
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.oc h3{font-size:24px}
+.oc p{color:var(--soft)}
+.oc .st{margin-top:auto;font-size:14px;font-weight:500;color:var(--ink)}
+.oc a{font-weight:600;text-underline-offset:4px;text-decoration-color:var(--pink)}
+.mini{background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:13.5px}
+.mini span{background:var(--card);border:1px solid var(--line);border-radius:10px 10px 10px 3px;padding:6px 10px;width:fit-content;max-width:90%}
+.mini span.me{justify-self:end;background:var(--pink);border-color:var(--pink);color:#fff;border-radius:10px 10px 3px 10px}
+.mini .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini .row i{height:38px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.mini .row i:nth-child(2){background:color-mix(in srgb,var(--pink) 25%,var(--card))}
+@media(max-width:900px){.others{grid-template-columns:minmax(0,1fr)}}
+/* stack */
+.stack-band{background:var(--card);border-block:1px solid var(--line)}
+.stk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.stk h3{font-size:19px;margin-bottom:14px}
+.stk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stk li{padding:8px 12px;border-radius:10px;background:var(--bg);font-weight:500}
+@media(max-width:1000px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border-top:3px solid var(--ink)}
+.steps div{padding:22px 22px 0 0;position:relative}
+.steps div:before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--pink);border:3px solid var(--bg)}
+.steps h3{font-size:21px;margin-bottom:10px}
+.steps p{color:var(--soft)}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ink)}.steps div{padding:0 0 26px 24px}.steps div:before{top:4px;left:-9px}}
+/* contact */
+.contact{background:var(--pink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{margin-top:18px;font-size:18px;max-width:30em}
+.cl{display:grid;gap:12px}
+.cl a,.cl div{display:flex;align-items:center;gap:14px;background:#fff;color:var(--deep);border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:600;min-height:56px;overflow-wrap:anywhere}
+.cl small{display:block;font-weight:500;color:#4d6a76;font-size:13.5px}
+.cl svg{width:22px;height:22px;flex:none}
+.copy{margin-left:auto;border:0;background:var(--deep);color:#fff;font:600 14px Inter,sans-serif;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;flex:none}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#9cbac6;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Основная навигация"><div class="wrap">
+  <a class="logo" href="#top"><i>E</i>Engineer</a>
+  <div class="links">
+    <a href="#work" data-en="Work">Проекты</a>
+    <a href="#stack" data-en="Stack">Стек</a>
+    <a href="#contact" data-en="Contact">Контакты</a>
+  </div>
+  <div class="lang" role="group" aria-label="Язык"><button id="l-ru" aria-pressed="true">RU</button><button id="l-en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="where"><b></b><span data-en="Tashkent, Uzbekistan · open to projects">Ташкент, Узбекистан · открыт к проектам</span></div>
+    <h1 data-en="Full-stack developer who ships real-time products end to end">Full-stack разработчик, который доводит real-time продукты до конца</h1>
+    <p class="lead" data-en="Python, Django and Node.js. I design data models and APIs, build live video and chat over WebRTC and WebSockets, write Telegram bots and finish with a clean, fast interface.">Python, Django и Node.js. Проектирую модели данных и API, делаю видеосвязь и чаты на WebRTC и WebSocket, пишу Telegram-ботов и довожу интерфейс до чистого и быстрого состояния.</p>
+    <div class="cta">
+      <a class="btn main" href="#work" data-en="See projects">Смотреть проекты</a>
+      <a class="btn" href="https://github.com/HeyWasup1337"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="stage" aria-label="Скриншоты проектов">
+    <div class="lap"><div class="scr"><img src="img/pulse-dark.webp" width="1280" height="800" alt="Мессенджер Pulse, тёмная тема"></div><div class="base"></div></div>
+    <div class="ph b"><img src="img/aud-mobile.webp" width="390" height="844" alt="Аудитория на телефоне"></div>
+    <div class="ph a"><img src="img/way-mobile.webp" width="420" height="909" alt="Wayable на телефоне"></div>
+    <div class="tag t1"><em>WebRTC</em> · <span data-en="calls & screen sharing">звонки и показ экрана</span></div>
+    <div class="tag t2"><em>49</em> <span data-en="automated tests">автотестов</span></div>
+  </div>
+</div></header>
+
+<section class="nums band" aria-label="Цифры"><div class="wrap">
+  <div><b>6</b><p data-en="projects built from scratch">проектов, собранных с нуля</p></div>
+  <div><b>3</b><p data-en="live real-time products: lessons, chat, calls">real-time продукта: уроки, чат, звонки</p></div>
+  <div><b>49</b><p data-en="automated tests in Pulse, run in CI">автотестов в Pulse, гоняются в CI</p></div>
+  <div><b>3<span>×</span></b><p data-en="interface languages in Wayable: RU, UZ, EN">языка интерфейса в Wayable: RU, UZ, EN</p></div>
+</div></section>
+
+<main class="band" id="work"><div class="wrap">
+  <div class="head">
+    <h2 data-en="Selected work">Избранные проекты</h2>
+    <p data-en="Three products I designed and built alone, from the database to the last button.">Три продукта, которые я спроектировал и сделал сам: от базы данных до последней кнопки.</p>
+  </div>
+
+  <article class="case">
+    <div class="txt">
+      <div class="kind" data-en="Online school platform">Платформа онлайн-школы</div>
+      <h3 data-en="Auditoria: live lessons right in the browser">Аудитория: живые уроки прямо в браузере</h3>
+      <p data-en="Video lessons for schools and universities with no install and no sign-up for students. A teacher gets classes, a recurring schedule and an attendance journal; students get one link for the whole year.">Видеоуроки для школ и вузов без установки программ и без регистрации для учеников. У преподавателя классы, повторяющееся расписание и журнал посещаемости, у ученика одна ссылка на весь год.</p>
+      <ul>
+        <li data-en="Multi-party WebRTC video, speaker highlight, screen sharing, raised hands and reactions">Групповое видео на WebRTC, подсветка говорящего, показ экрана, поднятая рука и реакции</li>
+        <li data-en="Shared whiteboard with 8 tools, undo and late joiners seeing everything already drawn">Общая доска на 8 инструментов с отменой; опоздавшие видят всё, что уже нарисовано</li>
+        <li data-en="Polls and quizzes, breakout groups with a timer, lesson recording">Опросы и тесты, работа в группах с таймером, запись урока</li>
+        <li data-en="Teacher accounts with scrypt-hashed passwords, attendance journal with CSV export">Аккаунты учителей с паролями на scrypt, журнал посещаемости с выгрузкой в CSV</li>
+        <li data-en="Adaptive video quality and a low-power mode for weak devices">Качество видео подстраивается под число участников, есть экономный режим</li>
+      </ul>
+      <div class="chips"><span>Node.js</span><span>Express</span><span>Socket.IO</span><span>WebRTC</span><span>Canvas</span></div>
+      <div class="more"><a href="https://github.com/HeyWasup1337/auditoria" data-en="Source code">Исходный код</a></div>
+    </div>
+    <div class="shots"><img class="big" src="img/aud-board.webp" width="1280" height="772" alt="Урок с интерактивной доской" loading="lazy"><img class="small" src="img/aud-dash.webp" width="1280" height="948" alt="Кабинет преподавателя с расписанием" loading="lazy"></div>
+  </article>
+
+  <article class="case flip">
+    <div class="txt">
+      <div class="kind" data-en="Real-time messenger">Real-time мессенджер</div>
+      <h3 data-en="Pulse: chats, channels, calls and secret chats">Pulse: чаты, каналы, звонки и секретные чаты</h3>
+      <p data-en="A full messenger on Django Channels: direct messages, groups and channels, voice and video calls, end-to-end encrypted secret chats. Installs as a PWA and sends push notifications.">Полноценный мессенджер на Django Channels: личные сообщения, группы и каналы, голосовые и видеозвонки, секретные чаты со сквозным шифрованием. Ставится как PWA и присылает push-уведомления.</p>
+      <ul>
+        <li data-en="Replies, edits, reactions, pins, full-text search, attachments, stickers and GIFs">Ответы, редактирование, реакции, закрепы, поиск, вложения, стикеры и GIF</li>
+        <li data-en="WebRTC voice and video calls with screen sharing">Звонки на WebRTC с демонстрацией экрана</li>
+        <li data-en="Secret chats with client-side encryption and self-destructing messages">Секретные чаты с шифрованием на клиенте и самоуничтожением сообщений</li>
+        <li data-en="Bot platform, light and dark themes, mobile layout">Платформа для ботов, светлая и тёмная темы, мобильная версия</li>
+        <li data-en="49 automated tests in GitHub Actions, Docker and docker-compose for deploy">49 автотестов в GitHub Actions, Docker и docker-compose для деплоя</li>
+      </ul>
+      <div class="chips"><span>Django</span><span>Channels</span><span>PostgreSQL</span><span>Redis</span><span>WebRTC</span><span>Docker</span></div>
+      <div class="more"><a href="https://github.com/HeyWasup1337/pulse-messenger" data-en="Source code">Исходный код</a></div>
+    </div>
+    <div class="shots"><img class="big" src="img/pulse-group.webp" width="1280" height="820" alt="Групповой чат в Pulse" loading="lazy"><img class="tall" src="img/pulse-mobile.webp" width="420" height="840" alt="Pulse на телефоне" loading="lazy"></div>
+  </article>
+
+  <article class="case">
+    <div class="txt">
+      <div class="kind" data-en="Accessibility map">Карта доступности</div>
+      <h3 data-en="Wayable: routes without barriers">Wayable: маршруты без барьеров</h3>
+      <p data-en="A crowdsourced map where people mark ramps, lifts, accessible toilets and parking, and the barriers where you can't get through. Works in any city in the world, with no paid services.">Народная карта, где люди отмечают пандусы, лифты, доступные туалеты и парковки, а также барьеры, где не пройти. Работает в любом городе мира и без платных сервисов.</p>
+      <ul>
+        <li data-en="Wheelchair routing on Valhalla that avoids stairs and user-reported barriers">Маршрут для коляски через Valhalla, обходит лестницы и отмеченные барьеры</li>
+        <li data-en="Accessibility score from 0 to 100 for the visible area of the map">Индекс доступности от 0 до 100 для видимой части карты</li>
+        <li data-en="Community verification: places that are no longer accurate get flagged">Проверка сообществом: устаревшие места помечаются</li>
+        <li data-en="High-contrast theme, large text, keyboard control and screen-reader labels">Контрастная тема, крупный текст, управление с клавиатуры и подписи для экранных дикторов</li>
+      </ul>
+      <div class="chips"><span>JavaScript</span><span>Leaflet</span><span>OpenStreetMap</span><span>Supabase</span></div>
+      <div class="more"><a href="https://github.com/HeyWasup1337/wayable-accessmap" data-en="Source code">Исходный код</a></div>
+    </div>
+    <div class="shots"><img class="big" src="img/way-route.webp" width="1280" height="782" alt="Маршрут без барьеров в Wayable" loading="lazy"></div>
+  </article>
+</div></main>
+
+<section class="band" style="padding-top:0" aria-labelledby="oth"><div class="wrap">
+  <div class="head"><h2 id="oth" data-en="Also built">Ещё сделал</h2></div>
+  <div class="others">
+    <div class="oc">
+      <div class="mini" aria-hidden="true"><span>/catalog</span><span class="me" data-en="Order #128 confirmed">Заказ №128 оформлен</span><span data-en="Trial: 7 days left">Пробный период: 7 дней</span></div>
+      <h3>ShopBot PRO</h3>
+      <p data-en="SaaS for Telegram channels and online shops: product catalog, orders, admin tools and subscriptions with a trial period.">SaaS для Telegram-каналов и магазинов: каталог товаров, заказы, админка и подписка с пробным периодом.</p>
+      <div class="st">Python · aiogram 3 · aiosqlite</div>
+      <a href="https://github.com/HeyWasup1337/TGShop" data-en="Source code">Исходный код</a>
+    </div>
+    <div class="oc">
+      <div class="mini" aria-hidden="true"><div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div></div>
+      <h3>DC Market</h3>
+      <p data-en="E-commerce web app with a catalog, a cart and marketplace modules.">Интернет-магазин с каталогом, корзиной и модулями маркетплейса.</p>
+      <div class="st">Django · SQLite</div>
+      <a href="https://github.com/HeyWasup1337/DC" data-en="Source code">Исходный код</a>
+    </div>
+    <div class="oc">
+      <div class="mini" aria-hidden="true"><div class="row"><i></i><i></i><i></i></div><span data-en="Admin: 6 projects published">Админка: опубликовано 6 проектов</span></div>
+      <h3 data-en="Portfolio CMS">Портфолио с админкой</h3>
+      <p data-en="Personal site with a content admin panel and Canvas animations, on Django with image handling.">Личный сайт с админ-панелью для контента и анимациями на Canvas, Django с обработкой изображений.</p>
+      <div class="st">Django · JavaScript · Canvas</div>
+      <a href="https://github.com/HeyWasup1337/Portfolio" data-en="Source code">Исходный код</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band stack-band" id="stack"><div class="wrap">
+  <div class="head"><h2 data-en="Tech stack">Технологии</h2><p data-en="What I use day to day, grouped by layer.">Чем пользуюсь каждый день, по слоям.</p></div>
+  <div class="stk">
+    <div><h3 data-en="Backend">Бэкенд</h3><ul><li>Python</li><li>Django</li><li>Flask</li><li>Node.js · Express</li><li>aiogram</li><li>Celery</li></ul></div>
+    <div><h3 data-en="Real-time">Real-time</h3><ul><li>Django Channels</li><li>Socket.IO</li><li>WebRTC</li><li>WebSocket</li><li>PWA · Push</li></ul></div>
+    <div><h3 data-en="Frontend">Фронтенд</h3><ul><li>JavaScript</li><li>HTML5 · CSS3</li><li>Canvas API</li><li>Leaflet</li></ul></div>
+    <div><h3 data-en="Data">Данные</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Redis</li><li>Supabase</li></ul></div>
+    <div><h3 data-en="Tools">Инструменты</h3><ul><li>Docker</li><li>Git · GitHub Actions</li><li>Linux</li><li>Figma</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="how"><div class="wrap">
+  <div class="head"><h2 id="how" data-en="How I work">Как я работаю</h2></div>
+  <div class="steps">
+    <div><h3 data-en="Model the data">Модель данных</h3><p data-en="Start from entities and permissions, so features fit later without rewrites.">Начинаю с сущностей и прав доступа, чтобы новые функции ложились без переделок.</p></div>
+    <div><h3 data-en="Build in stages">Делаю этапами</h3><p data-en="Each stage is a working product: Auditoria grew in four, Pulse in ten.">Каждый этап это рабочий продукт: Аудитория выросла за 4 этапа, Pulse за 10.</p></div>
+    <div><h3 data-en="Cover with tests">Покрываю тестами</h3><p data-en="API and WebSocket tests run in CI on every push.">Тесты API и WebSocket запускаются в CI на каждый пуш.</p></div>
+    <div><h3 data-en="Polish the UI">Довожу интерфейс</h3><p data-en="Mobile layout, dark theme, keyboard shortcuts and accessibility.">Мобильная версия, тёмная тема, горячие клавиши и доступность.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2 data-en="Have a project in mind? Let's talk.">Есть проект? Давайте обсудим.</h2>
+    <p data-en="Open to new projects and job offers. Message me on Telegram, by email or on LinkedIn.">Открыт к новым проектам и предложениям о работе. Пишите в Telegram, на почту или в LinkedIn.</p>
+  </div>
+  <div class="cl">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small>tashmatovs35@gmail.com</span><button class="copy" id="cp" data-en="Copy">Копировать</button></div>
+    <a href="https://github.com/HeyWasup1337"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg><span><small>GitHub</small>github.com/HeyWasup1337</span></a>
+    <a href="https://t.me/rdr2202"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.3l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3Z"/></svg><span><small>Telegram</small>@rdr2202</span></a>
+    <a href="https://www.linkedin.com/in/sardor-tashmatov-77575a335"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5V19Z"/></svg><span><small>LinkedIn</small><span data-en="LinkedIn profile">Профиль в LinkedIn</span></span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Engineer</span><span data-en="Built by hand: HTML, CSS and a little JavaScript">Сделано вручную: HTML, CSS и немного JavaScript</span></div></footer>
+
+<script>
+{
+  const els=[...document.querySelectorAll('[data-en]')];
+  els.forEach(e=>e.dataset.ru=e.textContent);
+  const set=l=>{
+    els.forEach(e=>e.textContent=e.dataset[l]);
+    document.documentElement.lang=l;
+    document.getElementById('l-ru').setAttribute('aria-pressed',l==='ru');
+    document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('pf-lang',l)}catch(_){}
+  };
+  document.getElementById('l-ru').addEventListener('click',()=>set('ru'));
+  document.getElementById('l-en').addEventListener('click',()=>set('en'));
+  let saved='ru';try{saved=localStorage.getItem('pf-lang')||'ru'}catch(_){}
+  if(saved==='en')set('en');
+  const cp=document.getElementById('cp');
+  cp.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('tashmatovs35@gmail.com');cp.textContent=document.documentElement.lang==='en'?'Copied':'Скопировано'}
+    catch(_){cp.textContent=document.documentElement.lang==='en'?'Select and copy':'Выделите и скопируйте'}
+  });
+}
+</script>
+</body>
+</html>
