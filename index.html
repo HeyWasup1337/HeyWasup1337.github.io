@@ -159,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></header>
 
 <section class="nums band" aria-label="Цифры"><div class="wrap">
-  <div><b>6</b><p data-en="projects built from scratch">проектов, собранных с нуля</p></div>
+  <div><b>7</b><p data-en="projects built from scratch">проектов, собранных с нуля</p></div>
   <div><b>3</b><p data-en="live real-time products: lessons, chat, calls">real-time продукта: уроки, чат, звонки</p></div>
   <div><b>49</b><p data-en="automated tests in Pulse, run in CI">автотестов в Pulse, гоняются в CI</p></div>
   <div><b>3<span>×</span></b><p data-en="interface languages in Wayable: RU, UZ, EN">языка интерфейса в Wayable: RU, UZ, EN</p></div>
@@ -168,10 +168,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <main class="band" id="work"><div class="wrap">
   <div class="head">
     <h2 data-en="Selected work">Избранные проекты</h2>
-    <p data-en="Three products I designed and built alone, from the database to the last button.">Три продукта, которые я спроектировал и сделал сам: от базы данных до последней кнопки.</p>
+    <p data-en="Four products I designed and built alone, from the database to the last button.">Четыре продукта, которые я спроектировал и сделал сам: от базы данных до последней кнопки.</p>
   </div>
 
   <article class="case">
+    <div class="txt">
+      <div class="kind" data-en="Marketplace with Stripe payments">Маркетплейс с оплатой через Stripe</div>
+      <h3 data-en="Markly: a marketplace of goods and lessons">Markly: маркетплейс товаров и уроков</h3>
+      <p data-en="Buyers shop from verified sellers and book lessons with tutors in one cart. Sellers pass moderation, then run their shop: products with variants, warehouses, orders with tracking and payouts. The platform takes a commission per category and sees everything in analytics.">Покупатели берут товары у проверенных продавцов и уроки у репетиторов в одной корзине. Продавец проходит модерацию и ведёт магазин: товары с вариантами, склады, заказы с трек-номерами и выплаты. Платформа берёт комиссию по категориям и видит всё в аналитике.</p>
+      <ul>
+        <li data-en="Stripe Checkout with a signed, idempotent webhook, plus a demo card form that works without keys">Stripe Checkout с подписанным идемпотентным вебхуком и демо-оплата картой без ключей</li>
+        <li data-en="Stock reserved at checkout across several warehouses inside one transaction, with a stock forecast for sellers">Резерв товара при заказе по нескольким складам в одной транзакции и прогноз остатков для продавца</li>
+        <li data-en="Seller cabinet: 30-day summary, CSV import and export, promo codes, packing slips, returns and refunds">Кабинет продавца: сводка за 30 дней, импорт и экспорт CSV, промокоды, накладные, возвраты</li>
+        <li data-en="Search with typo correction, filters without page reloads, product comparison and price-drop alerts">Поиск с исправлением опечаток, фильтры без перезагрузки, сравнение товаров и уведомления о снижении цены</li>
+        <li data-en="Interface in 6 languages, 112 automated tests, Docker for deploy">Интерфейс на 6 языках, 112 автотестов, Docker для деплоя</li>
+      </ul>
+      <div class="chips"><span>Django 5</span><span>Stripe</span><span>PostgreSQL</span><span>Docker</span><span>i18n</span></div>
+    </div>
+    <div class="shots"><img class="big" src="img/markly-home.webp" width="1280" height="847" alt="Главная страница Markly" loading="lazy"><img class="small" src="img/markly-seller.webp" width="1280" height="847" alt="Кабинет продавца Markly" loading="lazy"></div>
+  </article>
+
+  <article class="case flip">
     <div class="txt">
       <div class="kind" data-en="Online school platform">Платформа онлайн-школы</div>
       <h3 data-en="Auditoria: live lessons right in the browser">Аудитория: живые уроки прямо в браузере</h3>
@@ -189,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="shots"><img class="big" src="img/aud-board.webp" width="1280" height="772" alt="Урок с интерактивной доской" loading="lazy"><img class="small" src="img/aud-dash.webp" width="1280" height="948" alt="Кабинет преподавателя с расписанием" loading="lazy"></div>
   </article>
 
-  <article class="case flip">
+  <article class="case">
     <div class="txt">
       <div class="kind" data-en="Real-time messenger">Real-time мессенджер</div>
       <h3 data-en="Pulse: chats, channels, calls and secret chats">Pulse: чаты, каналы, звонки и секретные чаты</h3>
@@ -207,7 +224,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="shots"><img class="big" src="img/pulse-group.webp" width="1280" height="820" alt="Групповой чат в Pulse" loading="lazy"><img class="tall" src="img/pulse-mobile.webp" width="420" height="840" alt="Pulse на телефоне" loading="lazy"></div>
   </article>
 
-  <article class="case">
+  <article class="case flip">
     <div class="txt">
       <div class="kind" data-en="Accessibility map">Карта доступности</div>
       <h3 data-en="Wayable: routes without barriers">Wayable: маршруты без барьеров</h3>
